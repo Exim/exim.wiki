@@ -53,7 +53,7 @@ Release Steps
     - Check version number in source and version number in documentation match new release version
     - Update the **copyyear** date (2 instances near version number) in doc/doc-docbook/spec.xfpt and doc/doc-docbook/filter.xfpt
     - Update the **version_copyright** string in src/src/globals.c if needed.
-    - Check for modify dates on all source files, and update copyright year in the file header comment: `vi $(git log --name-status exim-4.${oldmaj}..master | awk '/^M/{print $2}' | grep -v '^test/' | sort -u)`
+    - Check for modify dates on all source files, and update copyright year in the file header comment: `vi $(git log --name-status exim-4.${oldmaj:?}..master | awk '/^M/{print $2}' | grep -v '^test/' | sort -u)`
 -   Check that the `NewStuff` and `ChangeLog` and `doc-txt/OptionLists.txt` files are up-to-date
 -   Check if test/configure needs commit (run `autoreconf` in `test/`)
 -   Tag git for new release - tag format is `exim` hyphen *version
@@ -102,7 +102,7 @@ gzip <NewStuff >NewStuff.gz. && mv -f NewStuff.gz. NewStuff.gz;
 -   Write announcement including changes and cryptographic checksums
     - to `exim-announce@lists.exim.org` and `exim-users@lists.exim.org`
     -   SHA256 checksums only for now; 4.80 was the last to use both
-        SHA1 and SHA256. We'll add SHA-3 when it's available.
+        SHA1 and SHA256. We'll add SHA-3 if is comes into common use.
         `./release-process/scripts/stats_for_email /tmp/exim-pkgs`
     -   mail should be signed by a key with an @exim.org uid, that has
         been signed by the other Exim Maintainers.
