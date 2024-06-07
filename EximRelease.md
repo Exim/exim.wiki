@@ -149,5 +149,5 @@ Things to do
     moving part can all be automated.
 -   Can we script the old change bar removal and new change bar
     generation in the documentation?
-    - `./release-process/scripts/docs_strip_changebars` (stdin to stdout) is a go at this, currently in 4.next.  It handles .new/.wen but not &(new).
+    - `./release-process/scripts/docs_strip_changebars` (stdin to stdout) is a go at this, currently in 4.next.  It handles .new/.wen but not &new().
 -   Sort out website to auto-update from git (this is done via nm4's cronjob)
