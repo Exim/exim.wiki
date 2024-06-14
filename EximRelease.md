@@ -64,8 +64,8 @@ Release Steps
     + For an RC: `git tag -s -m "Exim 4.${maj} RC${rc}" exim-4.${maj}-RC${rc}`
 -   Build documentation and packages:-
     -   ensure `exim-website` is checked out to a known location, ideally into the same directory where `exim` is located.
-    -   if not first RC for this release, clean the previous website docbook files out: `rm -f ../exim-website/docbook/4.${maj}/*`
     -   `cd exim`
+    -   if not first RC for this release, clean the previous website docbook files out: `rm -f ../exim-website/docbook/4.${maj}/*`
     -   `release-process/scripts/mk_exim_release 4.${maj}-RC${rc} /tmp/exim-pkgs` - use
         appropriate version number
     -   files produced into `/tmp/exim-pkgs` directory
