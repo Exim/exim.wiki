@@ -94,8 +94,8 @@ tar -x -f $f/exim-4.${maj:?}.tar.xz exim-4.${maj}/doc/NewStuff &&
 mv exim-4.${maj:?}/doc/* $f/ &&
 rm -fr exim-4.${maj:?} &&
 cd $f &&
-gzip <ChangeLog >ChangeLog.gz. && mv -f ChangeLog.gz. ChangeLog.gz &&
-gzip <NewStuff >NewStuff.gz. && mv -f NewStuff.gz. NewStuff.gz;
+gzip -9k ChangeLog &&
+gzip -9k NewStuff;
 ~~~
 
 -   Ensure git tree (with tags) is pushed to central repo: `git push --follow-tags`
@@ -119,9 +119,6 @@ gzip <NewStuff >NewStuff.gz. && mv -f NewStuff.gz. NewStuff.gz;
         computer-literate folks who run systems for themselves or employers in
         a federated communication system.  Eg, Mastodon?
         - Bernard is doing this on Mastodon; also #exim
--   ChangeLog/NewStuff distro on ftp site - in
-    `/srv/ftp/pub/exim/exim4/`
-    -   `.gz` files too, but not `.bz2`; `gzip -9k`
 -   _Remaining steps only for full releases_
     -   Update wiki - at least the [ObtainingExim](ObtainingExim) page
         (link others here too)
