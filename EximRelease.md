@@ -50,8 +50,8 @@ Release Steps
     + For full release, "maj=78 oldmaj=79"
     + For a security release "maj=78 min=1"
 -   For a full release:
-    - Check version number in source and version number in documentation match new release version
-    - Update the **copyyear** date (2 instances near version number) in doc/doc-docbook/spec.xfpt and doc/doc-docbook/filter.xfpt
+    - Check version number in documentation match new release version (source is handled by the _reversion_ script during build, using info from git)
+    - Update the **copyyear** date (a macro near the top) in doc/doc-docbook/spec.xfpt and doc/doc-docbook/filter.xfpt
     - Update the **version_copyright** string in src/src/globals.c if needed.
     - Check for modify dates on all source files, and update copyright year in the file header comment: `vi $(git log --name-status exim-4.${oldmaj:?}..master | awk '/^M/{print $2}' | grep -v '^test/' | sort -u)`
 -   Check that the `NewStuff` and `ChangeLog` and `doc-txt/OptionLists.txt` files are up-to-date
@@ -66,14 +66,15 @@ Release Steps
     -   ensure `exim-website` is checked out to a known location, ideally into the same directory where `exim` is located.
     -   `cd exim`
     -   if not first RC for this release, clean the previous website docbook files out: `rm -f ../exim-website/docbook/4.${maj}/*`
-    -   Main build: `release-process/scripts/mk_exim_release 4.${maj}-RC${rc} /tmp/exim-pkgs` - use
-        appropriate version number
+    -   Main build (use appropriate version number:
+        -   For RC `release-process/scripts/mk_exim_release 4.${maj:?}-RC${rc:?} /tmp/exim-pkgs`
+        -   For final `release-process/scripts/mk_exim_release 4.${maj:?} /tmp/exim-pkgs`
         -   files produced into `/tmp/exim-pkgs` directory
         -   (should be already done, by mk_exim_release) Sign the tarballs: `release-process/scripts/sign_exim_packages /tmp/exim-pkgs`
             (If git configuration `user.signingkey` does not identify the PGP key to
             use, then you must specify `EXIM_KEY` in environ).
         -   also writes website documentation sources into `exim-website/docbook/4.${maj}/` - for a full release this should be
-            git add/commit: `git -C ../exim-website commit -m "Add Exim 4,${maj}" docbook/4.${maj}`
+            git add/commit: `git -C ../exim-website commit -m "Add Exim 4,${maj:?}" docbook/4.${maj}`
             -   contact HS to get the website published
 -   Ideally have limited final test before full distribution
 -   put tarballs and signatures up for distribution
@@ -83,17 +84,17 @@ Release Steps
     -   for full release
         - Move last release files in the `old` subdirectory
         - new files to `/srv/ftp/pub/exim/exim4/`
-        - Unpack PDF documentation from distro tarball into the website area :- `cd /srv/www/vhosts/www.exim.org && tar xvf /srv/ftp/pub/exim/exim4/exim-pdf-4.${maj}.tar.gz`
+        - Unpack PDF documentation from distro tarball into the website area :- `cd /srv/www/vhosts/www.exim.org && tar xvf /srv/ftp/pub/exim/exim4/exim-pdf-4.${maj:?}.tar.gz`
         - Don't do the HTML docs and the exim-pdf-current link; done during (auto) update of the website
         - Unpack ChangeLog and NewStuff to `/srv/ftp/pub/exim/exim4/` and make `.gz` versions **This needs automating** :-
 ~~~
 cd; f=/srv/ftp/pub/exim/exim4;
-tar -x -f $f/exim-4.${maj}.tar.xz exim-4.${maj}/doc/ChangeLog;
-tar -x -f $f/exim-4.${maj}.tar.xz exim-4.${maj}/doc/NewStuff;
-mv exim-4.${maj}/doc/* $f/;
-rm -fr exim-4.${maj};
-cd $f;
-gzip <ChangeLog >ChangeLog.gz. && mv -f ChangeLog.gz. ChangeLog.gz;
+tar -x -f $f/exim-4.${maj:?}.tar.xz exim-4.${maj}/doc/ChangeLog &&
+tar -x -f $f/exim-4.${maj:?}.tar.xz exim-4.${maj}/doc/NewStuff &&
+mv exim-4.${maj:?}/doc/* $f/ &&
+rm -fr exim-4.${maj:?} &&
+cd $f &&
+gzip <ChangeLog >ChangeLog.gz. && mv -f ChangeLog.gz. ChangeLog.gz &&
 gzip <NewStuff >NewStuff.gz. && mv -f NewStuff.gz. NewStuff.gz;
 ~~~
 
@@ -117,6 +118,7 @@ gzip <NewStuff >NewStuff.gz. && mv -f NewStuff.gz. NewStuff.gz;
     -   Consider other social media; bias towards our audience, which is
         computer-literate folks who run systems for themselves or employers in
         a federated communication system.  Eg, Mastodon?
+        - Bernard is doing this on Mastodon; also #exim
 -   ChangeLog/NewStuff distro on ftp site - in
     `/srv/ftp/pub/exim/exim4/`
     -   `.gz` files too, but not `.bz2`; `gzip -9k`
