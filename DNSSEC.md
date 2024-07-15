@@ -33,7 +33,8 @@ Ideally your Routers which use `driver = dnslookup` will also include:
   dnssec_request_domains = *
 ```
 
-**If**, and _only_ if, the DNS resolver does not validate by default, then you need to ensure that your queries are marked as requiring DNSSEC.  On some platforms, this can be done with an option in `/etc/resolv.conf` but in all cases, in Exim's _main_ configuration section, you can add the directive:
+If you are using a system, which **glibc >2.30**, which was released back to 2020, you **MUST** add the following line into your _resolv.conf_, and make sure, that it persists:<br> `options trust-ad`<br> See man resolv.conf for details. Without this setting glibc drops the ad-bit from your authoritative nameserver and exim is therefor unable, to establish DANE secured connections.
+For other non-glibc based systems, check your documentation, if there are similar needs.<br> In all cases, in Exim's _main_ configuration section, you can add the directive:
 
 ```
 dns_dnssec_ok = 1
