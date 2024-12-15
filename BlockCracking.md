@@ -100,6 +100,7 @@ with four paragraphs:
 
 Insert into beginning of config:
 
+    smtp_max_synprot_errors = 0
     acl_smtp_connect = acl_check_connect
     acl_smtp_helo = acl_check_helo
     acl_smtp_auth = acl_check_auth
@@ -175,6 +176,12 @@ Immediately after the "begin acl" line insert:
             continue = ${run{SHELL -c '$acl_m_shargs'}}
     
     acl_check_notquit:
+      accept condition = ${if eq{$smtp_notquit_reason}{bad-command-synprot}}
+      condition = ${if match{$smtp_command}{\N^\*$|^\003|^\026|^\376|Cookie: mstshash=|^SSH-|^PING |EHLO masscan|^\{|mining.subscribe|^(?i)DATA$|^GET /\N}}
+      set acl_m_shargs = echo \\\"$sender_host_addressMASKW\\\" \
+         >>$spool_directory/blocked_IPs
+      continue = ${run{SHELL -c '$acl_m_shargs'}}
+    
       warn  condition = $authentication_failed
             condition = ${if def:acl_c_authhash}
             ratelimit = 0 / 2h / strict / $sender_host_address-$acl_c_authhash
