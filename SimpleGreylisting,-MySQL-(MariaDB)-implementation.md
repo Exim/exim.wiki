@@ -30,7 +30,7 @@ Edit exim.conf and add:
     GREYLIST_CLEAN = DELETE FROM `greylist` WHERE (`expire` < UNIX_TIMESTAMP(DATE_ADD(now(),INTERVAL -14 DAY)))
 
     # update entries in resenders table
-    GREYLIST_UPDATE = UPDATE `resenders` SET `updated` = UNIX_TIMESTAMP(now()) WHERE `helo` = '${quote_mysql:$sender_helo_name}' AND `host` = '$sender_host_address'}
+    GREYLIST_UPDATE = UPDATE `resenders` SET `updated` = UNIX_TIMESTAMP(now()) WHERE `helo` = '${quote_mysql:$sender_helo_name}' AND `host` =' ${quote_mysql:$sender_host_address}'
 
     # delete entries from table resenders, not updated 90 days
     GREYLIST_DELETE = DELETE FROM `resenders` WHERE (`updated` < UNIX_TIMESTAMP(DATE_ADD(now(),INTERVAL -90 DAY)))
@@ -87,8 +87,8 @@ Edit exim.conf and add:
     # to change it.
       warn
             condition       = ${if eq {$acl_m_greyexpiry}{} {1}}
-            set acl_m_dontcare = ${lookup mysql{INSERT INTO `greylist` ( `msgid`, `expire`, `host`, `helo` )  VALUES ( '$acl_m_greyident', '${eval10:$tod_epoch+900}', '$sender_host_address', '${quote_mysql:$sender_helo_name}' )}}
-
+            set acl_m_dontcare = ${lookup mysql{INSERT INTO `greylist` ( `msgid`, `expire`, `host`, `helo` )  VALUES ( '${quote_mysql:$acl_m_greyident}', '${eval10:$tod_epoch+900}', '${quote_mysql:$sender_host_address}', '${quote_mysql:$sender_helo_name}' )}}
+            
     # Be paranoid, and check if the insertion succeeded (by doing another lookup).
     # Otherwise, if there's a database error we might end up deferring for ever.
       defer
