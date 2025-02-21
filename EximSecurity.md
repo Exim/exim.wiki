@@ -19,7 +19,7 @@ Vulnerability History
 Note that a "remote code execution as Exim run-time user" vulnerability
 can be combined with a privilege escalation attack to become even more
 serious.
--   [CVE-2025-26794] Pre-Release-Placeholder : Exim Release 4.98.1 on Fri 21.2.2025 12 UTC
+-   [CVE-2025-26794](https://exim.org/static/doc/security/CVE-2025-26794.txt) SQL-Injection, which requires SQLite Module enabled for HintsDB
 -   [CVE-2024-39929](https://lists.exim.org/lurker/message/20240710.155945.8823670d.en.html) Misparsing RFC 2231 header filename fixed in 4.98
 
 -   [CVE-2023-51766](https://lists.exim.org/lurker/message/20231228.211920.dd3e6d22.en.html) SMTP smuggling in certain PIPELINING/CHUNKING configurations fixed in 4.97.1
