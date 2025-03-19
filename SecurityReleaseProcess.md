@@ -65,7 +65,7 @@ reasonable chance of being able to verify identity.
     with a history of working with us when packaging for OSes
   * <http://oss-security.openwall.org/wiki/mailing-lists/distros>
     + There's "distros" and "linux-distros", the latter is just a subset.  For
-      Exim, we'll almost always want "distros".
+      Exim, we'll almost always want "distros". [distros@vs.openwall.org](mailto:distros@vs.openwall.org).
     + It's a PGP-encrypting remailer with tightly vetted subscription; do read
       the list page for current details on getting past spam filters (and for
       the PGP key to encrypt to).
