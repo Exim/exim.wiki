@@ -46,9 +46,10 @@ Release Steps
 -------------
 -   Checkout the "master" git branch
 -   Ensure test suite runs
--   For sanity doing RCs, set shell variables eg. "maj=79 rc=4"
-    + For full release, "maj=78 oldmaj=79"
-    + For a security release "maj=78 min=1"
+-   For sanity doing RCs, set shell variables eg. `maj=79 rc=4`
+    + For full release, `maj=78 oldmaj=79`
+    + For a security release `maj=78 min=1`
+    + and then: `name=4.${maj:?}${min:+.}${min}${rc:+-RC}${rc}`
 -   For a full release:
     - Check version number in documentation match new release version (source is handled by the _reversion_ script during build, using info from git)
     - Update the **copyyear** date (a macro near the top) in doc/doc-docbook/spec.xfpt and doc/doc-docbook/filter.xfpt
@@ -60,27 +61,28 @@ Release Steps
     number with dots* - eg `exim-4.92`. You must also have git
     sign the tag with your exim PGP id - ie `git tag -u you@exim.org` for
     the tarball to be built correctly.
-    + u/s for me; used `git tag -s -m "Exim 4.${maj}" exim-4.${maj}`
-    + For an RC: `git tag -s -m "Exim 4.${maj} RC${rc}" exim-4.${maj}-RC${rc}`
+    + u/s for me; used `git tag -s -m "Exim 4.${maj:?}${min:+.}${min}${rc:+ RC}${rc}" exim-${name:?}`
 -   Build documentation and packages:-
     -   ensure `exim-website` is checked out to a known location, ideally into the same directory where `exim` is located.
     -   `cd exim`
     -   if not first RC for this release, clean the previous website docbook files out: `rm -f ../exim-website/docbook/4.${maj}/*`
     -   Main build (use appropriate version number:
-        -   For RC `release-process/scripts/mk_exim_release 4.${maj:?}-RC${rc:?} /tmp/exim-pkgs`
-        -   For final `release-process/scripts/mk_exim_release 4.${maj:?} /tmp/exim-pkgs`
+        -   `release-process/scripts/mk_exim_release ${name:?} /tmp/exim-pkgs`
         -   files produced into `/tmp/exim-pkgs` directory
         -   (should be already done, by mk_exim_release) Sign the tarballs: `release-process/scripts/sign_exim_packages /tmp/exim-pkgs`
             (If git configuration `user.signingkey` does not identify the PGP key to
             use, then you must specify `EXIM_KEY` in environ).
         -   also writes website documentation sources into `exim-website/docbook/4.${maj}/` - for a full release this should be
-            git add/commit: `git -C ../exim-website commit -m "Add Exim 4,${maj:?}" docbook/4.${maj}`
+            git add/commit: `git -C ../exim-website commit -m "Add Exim 4.${maj:?}" docbook/4.${maj}`
             -   contact HS to get the website published
 -   Ideally have limited final test before full distribution
 -   put tarballs and signatures up for distribution
     -   for RCs in `/srv/ftp/pub/exim/exim4/test/`
         - for the initial RC, clear that dir first
         - for subsequent ones, clear the '00' files first
+    -   for a security release
+        - Move last release files in the `old` subdirectory
+        - new files to `/srv/ftp/pub/exim/exim4/`
     -   for full release
         - Move last release files in the `old` subdirectory
         - new files to `/srv/ftp/pub/exim/exim4/`
