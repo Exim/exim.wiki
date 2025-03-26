@@ -19,6 +19,7 @@ Vulnerability History
 Note that a "remote code execution as Exim run-time user" vulnerability
 can be combined with a privilege escalation attack to become even more
 serious.
+-   [CVE-2025-30232](https://exim.org/static/doc/security/CVE-2025-30232.txt) use-after-free, which requires command line access fixed in 4.98.2
 -   [CVE-2025-26794](https://exim.org/static/doc/security/CVE-2025-26794.txt) SQL-Injection, which requires SQLite Module enabled for HintsDB fixed in 4.98.1
 -   [CVE-2024-39929](https://lists.exim.org/lurker/message/20240710.155945.8823670d.en.html) Misparsing RFC 2231 header filename fixed in 4.98
 
