@@ -66,14 +66,14 @@ Release Steps
     -   ensure `exim-website` is checked out to a known location, ideally into the same directory where `exim` is located.
     -   `cd exim`
     -   if not first RC for this release, clean the previous website docbook files out: `rm -f ../exim-website/docbook/4.${maj}/*`
-    -   Main build (use appropriate version number:
+    -   Main build (use appropriate version number):
         -   `release-process/scripts/mk_exim_release ${name:?} /tmp/exim-pkgs`
         -   files produced into `/tmp/exim-pkgs` directory
         -   (should be already done, by mk_exim_release) Sign the tarballs: `release-process/scripts/sign_exim_packages /tmp/exim-pkgs`
             (If git configuration `user.signingkey` does not identify the PGP key to
             use, then you must specify `EXIM_KEY` in environ).
-        -   also writes website documentation sources into `exim-website/docbook/4.${maj}/` - for a full release this should be
-            git add/commit: `git -C ../exim-website commit -m "Add Exim 4.${maj:?}" docbook/4.${maj}`
+        -   also writes website documentation sources into `exim-website/docbook/4.${maj}/` - for a full (or security) release this should be
+            git add/commit: `git -C ../exim-website commit -m "Add Exim ${name}" docbook/${name}`
             -   contact HS to get the website published
 -   Ideally have limited final test before full distribution
 -   put tarballs and signatures up for distribution
