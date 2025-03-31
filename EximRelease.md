@@ -101,7 +101,8 @@ gzip -9k NewStuff;
 ~~~
 
 -   Ensure git tree (with tags) is pushed to central repo: `git push --follow-tags`
--   Push the exim-website git also
+    - security releases should be going to a branch exim-4.${maj}+fixes
+-   For full or security release: push the exim-website git also
 -   Write announcement including changes and cryptographic checksums
     - to `exim-announce@lists.exim.org` and `exim-users@lists.exim.org`
     -   SHA256 checksums only for now; 4.80 was the last to use both
@@ -117,10 +118,15 @@ gzip -9k NewStuff;
         follow `exim-users` because of the volume but who are interested
         in trying out Release Candidates to help out
     -   Tweet it. Try using an `#Exim` hashtag.
+    -   Update the Topic on the #exim IRC channel on Libera Chat
     -   Consider other social media; bias towards our audience, which is
         computer-literate folks who run systems for themselves or employers in
         a federated communication system.  Eg, Mastodon?
         - Bernard is doing this on Mastodon; also #exim
+-   If a security release
+    - Update [[EximSecurity]] with details
+    - Cherry-pick the fix into the master branch
+    - Shuffle the items in doc-txt/ChangeLog
 -   _Remaining steps only for full releases_
     -   Update wiki - at least the [ObtainingExim](ObtainingExim) page
         (link others here too)
@@ -130,8 +136,8 @@ gzip -9k NewStuff;
     -   disable a (or some) really old versions (Edit_versions_again/the_version/untick_active)
     -   add next expected version to bugzilla milestones (Edit:Products/Exim/Edit_Milestones/Add),
     and make that default (button on Edit:Products/Exim page)
-    -   update the Topic on the #exim IRC channel on Libera Chat
-    -   if a Security release, then update [[EximSecurity]] with details.
+
+
 
 
 RC Steps
@@ -152,4 +158,4 @@ Things to do
 -   Can we script the old change bar removal and new change bar
     generation in the documentation?
     - `./release-process/scripts/docs_strip_changebars` (stdin to stdout) is a go at this, currently in 4.next.  It handles .new/.wen but not &new() - and it fails to leave the initial one in place.
--   Sort out website to auto-update from git (this is done via nm4's cronjob)
+-   Sort out website to auto-update from git (this was done via nm4's cronjob but HS is working on automation)
