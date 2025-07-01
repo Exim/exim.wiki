@@ -7,11 +7,11 @@ SQL Table Definition
 --------------------
 
     --
-    -- Create Sql BD
+    -- Create Sql BD (set relay_ip to 50 to cope with IPv6)
     --
     CREATE TABLE greylist (
         id serial NOT NULL,
-        relay_ip character varying(20),
+        relay_ip character varying(50),
         sender_type character varying(6) DEFAULT 'NORMAL'::character varying NOT NULL,
         sender character varying(150),
         recipient character varying(150),
