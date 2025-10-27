@@ -73,7 +73,7 @@ Release Steps
             (If git configuration `user.signingkey` does not identify the PGP key to
             use, then you must specify `EXIM_KEY` in environ).
         -   also writes website documentation sources into `exim-website/docbook/${name}/` - for a full (or security) release this should be
-            git add/commit: `git -C ../exim-website commit -m "Add Exim ${name}" docbook/${name}`
+            git add/commit: `cd ../exim-website && git add docbook/${name} && git commit -m "Add Exim ${name}" docbook/${name}`
             -   contact HS to get the website published
 -   Ideally have limited final test before full distribution
 -   put tarballs and signatures up for distribution
