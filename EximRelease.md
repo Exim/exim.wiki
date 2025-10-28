@@ -105,9 +105,10 @@ gzip -9k NewStuff;
 -   For full or security release: push the exim-website git also
 -   Write announcement including changes and cryptographic checksums
     - to `exim-announce@lists.exim.org` and `exim-users@lists.exim.org`
-    -   SHA256 checksums only for now; 4.80 was the last to use both
-        SHA1 and SHA256. We'll add SHA-3 if is comes into common use.
+    -   _SHA256 checksums only for now; 4.80 was the last to use both_
+        _SHA1 and SHA256. We'll add SHA-3 if is comes into common use._
         `./release-process/scripts/stats_for_email /tmp/exim-pkgs`
+        - Now deprecated; the signatures should be sufficient
     -   mail should be signed by a key with an @exim.org uid, that has
         been signed by the other Exim Maintainers.
     -   note that hummus requires authentication for any mail sent with
