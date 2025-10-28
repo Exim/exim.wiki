@@ -84,7 +84,7 @@ Release Steps
         - Move last release files in the `old` subdirectory
         - new files to `/srv/ftp/pub/exim/exim4/`
     -   for full release
-        - Move last release files in the `old` subdirectory
+        - Move last release files in the `old` subdirectory: `cd /srv/www/vhosts/www.exim.org && mv 0* C* N* exim* old/`
         - new files to `/srv/ftp/pub/exim/exim4/`
         - Unpack PDF documentation from distro tarball into the website area :- `cd /srv/www/vhosts/www.exim.org && tar xvf /srv/ftp/pub/exim/exim4/exim-pdf-4.${maj:?}.tar.gz`
         - Don't do the HTML docs and the exim-pdf-current link; done during (auto) update of the website
