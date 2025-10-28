@@ -133,10 +133,10 @@ gzip -9k NewStuff;
         (link others here too)
     -   Update [Wikipedia](http://en.wikipedia.org/wiki/Exim) version
         information, because we're nice like that
-    -   add released version to list of bugzilla versions (Edit:Products/Exim/Edit_Versions/Add)
-    -   disable a (or some) really old versions (Edit_versions_again/the_version/untick_active)
-    -   add next expected version to bugzilla milestones (Edit:Products/Exim/Edit_Milestones/Add),
-    and make that default (button on Edit:Products/Exim page)
+    -   Update Bugzilla:
+        -   add released version to list of bugzilla versions (Edit:Products/Exim/Edit_Versions/Add)
+        -   disable a (or some) really old versions (Edit_versions_again/the_version/untick_active)
+        -   add next expected version to bugzilla milestones (Edit:Products/Exim/Edit_Milestones/Add), and make that default (button on Edit:Products/Exim page)
 
 
 
