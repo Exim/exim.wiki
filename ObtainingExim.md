@@ -34,7 +34,7 @@ There are [Git repositories](EximDevelopment#SourceAccess).
 Latest Version
 --------------
 
-From 2024-07-10, the latest version of Exim is 4.98.
+From 2025-10-28, the latest version of Exim is 4.99.
 
 The popular exiscan-acl patch code has been incorporated into Exim from
 version 4.50 onwards. The distributors' patch for dynamically loadable
