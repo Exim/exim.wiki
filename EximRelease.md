@@ -72,8 +72,9 @@ Release Steps
         -   (should be already done, by mk_exim_release) Sign the tarballs: `release-process/scripts/sign_exim_packages /tmp/exim-pkgs`
             (If git configuration `user.signingkey` does not identify the PGP key to
             use, then you must specify `EXIM_KEY` in environ).
-        -   also writes website documentation sources into `exim-website/docbook/${name}/` - for a full (or security) release this should be
-            git add/commit: `cd ../exim-website && git add docbook/${name} && git commit -m "Add Exim ${name}" docbook/${name}`
+        -   also writes website documentation sources into `exim-website/docbook/${name}/`
+            for a full release, check the front-page source file `templates/web/index.xsl` for text saying `This is a security release` and remove or comment out.
+            - for a full or security release git add/commit: `cd ../exim-website && git add docbook/${name} && git commit -m "Add Exim ${name}" docbook/${name}`
             -   contact HS to get the website published
 -   Ideally have limited final test before full distribution
 -   put tarballs and signatures up for distribution
@@ -102,7 +103,6 @@ gzip -9k NewStuff;
 
 -   Ensure git tree (with tags) is pushed to central repo: `git push --follow-tags`
     - security releases should be going to a branch exim-4.${maj}+fixes
--   For full or security release: push the exim-website git also
 -   Write announcement including changes and cryptographic checksums
     - to `exim-announce@lists.exim.org` and `exim-users@lists.exim.org`
     -   _SHA256 checksums only for now; 4.80 was the last to use both_
