@@ -54,6 +54,7 @@ Release Steps
     - Check version number in documentation match new release version (source is handled by the _reversion_ script during build, using info from git)
     - Update the **copyyear** date (a macro near the top) in doc/doc-docbook/spec.xfpt and doc/doc-docbook/filter.xfpt
     - Update the **version_copyright** string in src/src/globals.c if needed.
+    - Check if **local_scan.h** has been modified (git log) since the last time it's API version number was updated.  Not all changes require an update, but it is very easy for this file to get modified without noticing
     - Check for modify dates on all source files, and update copyright year in the file header comment: `vi $(git log --name-status exim-4.${oldmaj:?}..master | awk '/^M/{print $2}' | grep -v '^test/' | sort -u)`
 -   Check that the `NewStuff` and `ChangeLog` and `doc-txt/OptionLists.txt` files are up-to-date
 -   Check if test/configure needs commit (run `autoreconf` in `test/`)
