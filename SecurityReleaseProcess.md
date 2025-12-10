@@ -17,8 +17,9 @@ Writing a patch runs somewhere in the middle of this list and might not happen
 by the person coordinating the rest of the process.  That's fine.  **DO NOT
 PUSH A SECURITY CRITICAL PATCH TO PUBLIC GIT.**
 
-We have set up a gitolite repository <ssh://git@git.exim.org/exim-security> to limit the access to 
-security relevant changes.
+We have set up a Git [private repo](https://code.exim.org/exim/exim-private) to limit the access to 
+security relevant changes while we're working on it. A [distros repo](https://code.exim.org/exim-distros)
+exists with restricted access (limited to distro packagers and selected entities).
 
 We assume that the person sending notifications has a PGP key in the strong
 set, so can communicate via email such that arbitrary recipients stand a
