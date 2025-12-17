@@ -19,9 +19,9 @@ Vulnerability History
 Note that a "remote code execution as Exim run-time user" vulnerability
 can be combined with a privilege escalation attack to become even more
 serious.
--   [CVE-2025-26794](https://code.exim.org/exim/exim/src/branch/exim-4.99+fixes/doc/doc-txt/exim-security-2025-12-09.1/report.txt) Remote Code Exection via SQLite modul. Requires the use of hintdb and SQLite. Fixed in Exim 4.99.1
+-   [CVE-2025-67896](https://code.exim.org/exim/exim/src/branch/exim-4.99+fixes/doc/doc-txt/exim-security-2025-12-09.1/report.txt) Remote Code Exection via SQLite modul. Requires the use of hintdb and SQLite. Fixed in Exim 4.99.1
 -   [CVE-2025-30232](https://exim.org/static/doc/security/CVE-2025-30232.txt) use-after-free, which requires command line access fixed in 4.98.2
--   [CVE-2025-26794](https://exim.org/static/doc/security/CVE-2025-26794.txt) SQL-Injection, which requires SQLite Module enabled for HintsDB fixed in 4.98.1
+-   [CVE-2025-26794](https://exim.org/static/doc/security/CVE-2025-26794.txt) SQL-Injection, which requires SQLite Module enabled for HintsDB fixed in 4.98.1 ... ATTN: This exploit was not entirely fixed. Final Fix in 4.99.1
 -   [CVE-2024-39929](https://lists.exim.org/lurker/message/20240710.155945.8823670d.en.html) Misparsing RFC 2231 header filename fixed in 4.98
 
 -   [CVE-2023-51766](https://lists.exim.org/lurker/message/20231228.211920.dd3e6d22.en.html) SMTP smuggling in certain PIPELINING/CHUNKING configurations fixed in 4.97.1
