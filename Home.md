@@ -1,4 +1,4 @@
-Welcome!
+Welcome
 ========
 Welcome to the Exim Wiki. This wiki covers extra information not in the
 official documentation. It allows users of Exim to supplement the
