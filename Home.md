@@ -1,5 +1,21 @@
-Welcome
+# IMPORTANT NOTICE - THE EXIM PROJECT NO LONGER USES GITHUB
+
+As of 2025-12-26 the exim project will no longer be pushing any
+updates to the repositories at GitHub.
+
+Please use the official sites.
+
+* Project Site:  [https://www.exim.org/](https://www.exim.org/)
+* Repository:    [https://code.exim.org/exim/exim.git](https://code.exim.org/exim/exim.git)
+* Wiki:          [https://code.exim.org/exim/wiki/wiki](https://code.exim.org/exim/wiki/wiki)
+* Other Repos:   [https://code.exim.org/exim/](https://code.exim.org/exim/)
+
+----
+
+
+Welcome!
 ========
+
 Welcome to the Exim Wiki. This wiki covers extra information not in the
 official documentation. It allows users of Exim to supplement the
 documentation by adding examples and interfaces to other software and other
